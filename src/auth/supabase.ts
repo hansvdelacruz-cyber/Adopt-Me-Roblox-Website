@@ -6,5 +6,9 @@ const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
 export const supabase = supabaseConfigured
-	? createClient<Database>(supabaseUrl, supabasePublishableKey)
+	? createClient<Database>(supabaseUrl, supabasePublishableKey, {
+			auth: {
+				storage: window.sessionStorage,
+			},
+		})
 	: null;

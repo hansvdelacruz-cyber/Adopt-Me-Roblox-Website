@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
+import { CartProvider } from './cart/CartContext';
 import RequireAdmin from './admin/RequireAdmin';
 import AdminLoginPage from './admin/AdminLoginPage';
 import DashboardPage from './admin/DashboardPage';
@@ -11,6 +12,7 @@ import ContactPage from './public/ContactPage';
 import HomePage from './public/HomePage';
 import HouseDetailsPage from './public/HouseDetailsPage';
 import HouseGalleryPage from './public/HouseGalleryPage';
+import TradingSafetyPage from './public/TradingSafetyPage';
 
 function AppRoutes() {
 	return (
@@ -19,6 +21,7 @@ function AppRoutes() {
 			<Route path="/houses" element={<HouseGalleryPage />} />
 			<Route path="/houses/:id" element={<HouseDetailsPage />} />
 			<Route path="/contact" element={<ContactPage />} />
+			<Route path="/trading-safety" element={<TradingSafetyPage />} />
 			<Route path="/About" element={<AboutPage />} />
 
 			<Route path="/admin/login" element={<AdminLoginPage />} />
@@ -59,7 +62,9 @@ export default function App() {
 	return (
 		<AuthProvider>
 			<BrowserRouter>
-				<AppRoutes />
+				<CartProvider>
+					<AppRoutes />
+				</CartProvider>
 			</BrowserRouter>
 		</AuthProvider>
 	);

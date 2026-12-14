@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useCart } from '../cart/CartContext';
 import SiteLayout from '../components/SiteLayout';
 import { getPublishedHouse, type House } from '../data/houses';
 
 export default function HouseDetailsPage() {
 	const { id } = useParams<{ id: string }>();
+	const { addToCart } = useCart();
 	const [house, setHouse] = useState<House | null>(null);
 	const [selectedImage, setSelectedImage] = useState(0);
+	const [quantity, setQuantity] = useState(1);
+	const [cartFeedback, setCartFeedback] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -16,6 +20,8 @@ export default function HouseDetailsPage() {
 		setErrorMessage(null);
 		setHouse(null);
 		setSelectedImage(0);
+		setQuantity(1);
+		setCartFeedback(null);
 		if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
 			setErrorMessage('That house could not be found.');
 			setIsLoading(false);
@@ -82,14 +88,55 @@ export default function HouseDetailsPage() {
 							<h1 className="mt-4 text-3xl font-bold">{house.name}</h1>
 							<p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-[#76677C]">{house.description}</p>
 							<div className="mt-7 border-t border-[#EAD8E9] pt-5">
-								<p className="text-xs font-bold tracking-wider text-[#76677C]">PRICE</p>
+								<p className="text-xs font-bold tracking-wider text-[#76677C]">IN-GAME TRADE VALUE</p>
 								<p className="mt-1 text-2xl font-bold text-[#725693]">{new Intl.NumberFormat().format(house.price)} {house.price_currency}</p>
 							</div>
 							<p className={`mt-4 text-sm font-bold ${house.available ? 'text-emerald-700' : 'text-[#76677C]'}`}>
 								{house.available ? 'Currently available' : 'Currently unavailable'}
 							</p>
+							{house.available && (
+								<div className="mt-6">
+									<p className="text-sm font-bold">Build quantity</p>
+									<div className="mt-2 flex items-center gap-3">
+										<button
+											type="button"
+											aria-label="Decrease quantity"
+											disabled={quantity <= 1}
+											onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+											className="h-10 w-10 rounded-xl border border-[#EAD8E9] text-lg font-bold text-[#725693] disabled:opacity-40"
+										>
+											−
+										</button>
+										<span aria-live="polite" className="min-w-8 text-center font-bold">{quantity}</span>
+										<button
+											type="button"
+											aria-label="Increase quantity"
+											disabled={quantity >= 10}
+											onClick={() => setQuantity((current) => Math.min(10, current + 1))}
+											className="h-10 w-10 rounded-xl border border-[#EAD8E9] text-lg font-bold text-[#725693] disabled:opacity-40"
+										>
+											+
+										</button>
+										<button
+											type="button"
+											onClick={() => {
+												const result = addToCart(house, quantity);
+												setCartFeedback(result === 'added'
+													? `${quantity} ${house.name} build${quantity === 1 ? '' : 's'} added to cart.`
+													: result === 'limit'
+														? 'Maximum quantity is 10 per house.'
+														: 'This house is no longer available.');
+											}}
+											className="rounded-xl bg-[#A784C6] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#8F6BAF]"
+										>
+											Add to cart
+										</button>
+									</div>
+									{cartFeedback && <p role="status" className="mt-3 text-sm text-[#725693]">{cartFeedback}</p>}
+								</div>
+							)}
 							<Link to={`/contact?house=${encodeURIComponent(house.name)}`} className="mt-7 inline-flex rounded-xl bg-[#A784C6] px-5 py-3 text-sm font-bold text-white hover:bg-[#8F6BAF]">
-								Request to buy this house
+								Ask about an in-game trade
 							</Link>
 						</aside>
 					</div>

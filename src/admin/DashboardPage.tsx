@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ShopAvailabilityControl from './ShopAvailabilityControl';
 import { getAdminCounts } from '../data/admin';
 
 type Counts = { houses: number; unreadMessages: number };
@@ -51,6 +52,7 @@ export default function DashboardPage() {
 				<h2 className="text-xl font-bold">A gentle reminder</h2>
 				<p className="mt-2 max-w-2xl text-sm leading-6 text-[#76677C]">Only published houses are visible to visitors. Messages are private and only you can view them.</p>
 			</section>
+			<ShopAvailabilityControl />
 		</div>
 	);
 }

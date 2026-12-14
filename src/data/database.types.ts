@@ -109,6 +109,26 @@ export type Database = {
 					read_at?: string | null;
 				}
 			>;
+			shop_settings: Table<
+				{
+					id: number;
+					status: 'online' | 'building' | 'offline';
+					status_note: string;
+					updated_at: string;
+				},
+				{
+					id?: number;
+					status?: 'online' | 'building' | 'offline';
+					status_note?: string;
+					updated_at?: string;
+				},
+				{
+					id?: number;
+					status?: 'online' | 'building' | 'offline';
+					status_note?: string;
+					updated_at?: string;
+				}
+			>;
 			submission_rate_limits: Table<
 				{
 					id: string;

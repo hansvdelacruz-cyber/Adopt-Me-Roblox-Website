@@ -1,10 +1,21 @@
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import AdminLayout from './AdminLayout';
 
+export type AdminOutletContext = {
+	addHouseFiles: File[];
+	setAddHouseFiles: (files: File[]) => void;
+};
+
 export default function RequireAdmin() {
 	const { user, isLoading, isAdmin, isAdminLoading, authError } = useAuth();
 	const location = useLocation();
+	const [addHouseFiles, setAddHouseFiles] = useState<File[]>([]);
+
+	useEffect(() => {
+		if (!user || (!isAdminLoading && !isAdmin)) setAddHouseFiles([]);
+	}, [isAdmin, isAdminLoading, user]);
 
 	if (isLoading || isAdminLoading) {
 		return (
@@ -28,5 +39,9 @@ export default function RequireAdmin() {
 		return <Navigate to="/admin/login" replace state={{ unauthorized: true }} />;
 	}
 
-	return <AdminLayout><Outlet /></AdminLayout>;
+	return (
+		<AdminLayout>
+			<Outlet context={{ addHouseFiles, setAddHouseFiles }} />
+		</AdminLayout>
+	);
 }

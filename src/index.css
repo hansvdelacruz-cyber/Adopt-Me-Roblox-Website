@@ -1,5 +1,53 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 :root {
+	color: #382940;
+	background: #fff9fc;
+	font-family: Inter, ui-rounded, "Segoe UI", sans-serif;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+.house-doodle {
+	filter: drop-shadow(0 5px 8px rgb(114 86 147 / 12%));
+	animation: house-drift 7s ease-in-out infinite;
+}
+
+.house-doodle--two {
+	animation-delay: -2.5s;
+	animation-duration: 8.5s;
+}
+
+.house-doodle--three {
+	animation-delay: -4s;
+	animation-duration: 9s;
+}
+
+@keyframes house-drift {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-3deg);
+	}
+
+	50% {
+		transform: translateY(-10px) rotate(3deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.house-doodle {
+		animation: none;
+	}
 }

@@ -1,20 +1,28 @@
 # Flaur Bee Houses Supabase setup
 
-The app had no database integration or migrations in the repository. The owner confirmed the project has no existing app tables/data. The migration adds house listings, private images, contact messages, admin membership, and rate-limit schema without dropping tables or records. Visitors do not get accounts or profiles.
+This project uses Supabase for house listings, private images, contact and trade-request messages, administrator membership, rate limiting, and shop availability. Visitors do not need accounts or profiles. The migrations create or extend the required schema without dropping existing tables or records.
 
 ## 1. Apply the schema and RLS
 
-Run the migrations with the Supabase CLI after linking the project:
+Run every migration in timestamp order with the Supabase CLI after linking the project:
 
 ```powershell
 supabase login
-supabase link --project-ref hmczzjtfysvnrenwbmsb
+supabase link --project-ref ixyjtjjlrctbkjltfohz
 supabase db push
 ```
 
-Alternatively, run both `migrations/20261214010000_public_admin.sql` and `migrations/20261214020000_message_only.sql` in the Supabase SQL Editor, in order. The first creates a private `flaur-house-images` Storage bucket. Do not make that bucket public. The second safely revokes access to an old comments table if an earlier migration was already applied; it does not delete any existing rows.
+Alternatively, run the files in `migrations/` in timestamp order in the Supabase SQL Editor:
+
+1. `20261214010000_public_admin.sql`
+2. `20261214020000_message_only.sql`
+3. `20261215000000_shop_settings.sql`
+
+The first creates a private `flaur-house-images` Storage bucket. Do not make that bucket public. The second safely revokes access to an old comments table if an earlier migration was already applied; it does not delete any existing rows. The third creates the singleton shop-status row and its public-read/admin-write RLS policies.
 
 The policies allow anonymous reads of published houses and their images. Anonymous table writes are not granted; contact forms use the server-side function below. House mutations, message management, and image uploads/deletes require an authenticated user listed in `public.admin_users`.
+
+The `shop_settings` row is readable by visitors but only an authenticated user authorized by `public.is_fbh_admin()` can insert or update it. It starts as `offline`; an administrator can change the status and note from `/admin/dashboard`. The public badge polls for updates every 30 seconds; Realtime publication setup is not required.
 
 ## 2. Deploy public submissions
 
@@ -24,7 +32,7 @@ Install and authenticate the Supabase CLI, then deploy the Edge Function:
 supabase functions deploy public-submissions
 ```
 
-The function is configured with JWT verification disabled because visitors do not sign in. It validates each message, uses a hidden honeypot, rate-limits by a salted IP hash (4 messages per hour), and writes with the server-only service role. Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions; never put the service-role key in `.env.local`, frontend code, or a `VITE_` variable.
+The function is configured with JWT verification disabled because visitors do not sign in. It validates contact messages and trade requests, uses a hidden honeypot, rate-limits submissions by a salted IP hash (4 per hour combined), and writes with the server-only service role. Trade requests contain house IDs and quantities only; the function fetches each house's current published status, availability, and price from Supabase before storing the request in the private `contact_messages` table. Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions; never put the service-role key in `.env.local`, frontend code, or a `VITE_` variable.
 
 Set a private, random `RATE_LIMIT_SALT` in the Supabase Edge Function secrets before deployment. Keep it out of source control. The function returns an error if this secret is missing.
 
@@ -43,22 +51,26 @@ values ('<AUTH_USER_UUID>');
 
 The `admin_users` table has no client insert/update/delete policy, so visitors cannot grant themselves admin access. Disable public sign-ups in Supabase Auth settings if they are enabled; owner accounts can still be invited/created from the dashboard.
 
-Sign in at `/admin/login`. Auth sessions persist across refreshes; the browser stores a session token, not the password. Admin routes also check the membership table, while database and Storage policies enforce authorization independently.
+Sign in at `/admin/login`. Admin sessions are scoped to the current browser tab and normally require a new sign-in after the tab is closed; browser session-restore or duplicated-tab behavior can vary. The browser stores a session token, not the password. Admin routes also check the membership table, while database and Storage policies enforce authorization independently. For stronger protection, enable multi-factor authentication for the owner account in Supabase Auth and use a unique, strong password.
 
 ## 4. Public client configuration
 
 `.env.local` contains only the Supabase URL and publishable client key. These are intended for the browser. After changing them, restart `npm run dev`. The project starts with no listings, so add and publish houses at `/admin/houses/add` after the owner has admin access.
 
+The visitor cart is stored in browser `localStorage` under `flaur_bee_cart`. Visitors do not need accounts. The cart submits a trade request for owner follow-up; it does not place an order, charge visitors, or process payments.
+
 ## 5. Permission smoke tests
 
 After applying the migration and deploying the function:
 
-1. Open `/`, `/houses`, and `/contact` in a signed-out browser; none should require login.
+1. Open `/`, `/houses`, `/contact`, and `/About` in a signed-out browser; none should require login.
 2. Add and publish a house in `/admin/houses/add`; verify it appears in the public gallery and its detail page.
-3. Submit a contact message while signed out; verify it appears only in the private `/admin/messages` inbox.
-4. Open `/admin/dashboard` while signed out; it should redirect to `/admin/login`.
-5. Try invalid credentials at `/admin/login`; sign-in must fail. A valid Auth user absent from `admin_users` must also be rejected.
-6. With the owner account, edit/delete a listing and its images, toggle availability, and read/delete messages.
-7. Using the public key in a signed-out client, verify draft house reads, direct message table inserts, Storage uploads, and deletes are denied. Public queries should only return published houses.
+3. Add a published, available house to the cart; verify repeated adds increase quantity, quantity stays between 1 and 10, and the cart restores after refresh. Test remove and clear.
+4. Submit a trade request while signed out; verify the cart clears only on success and the formatted request appears only in `/admin/messages`. Change a listing to unavailable or delete it before submission; the server must reject the request and preserve the cart.
+5. Submit a contact message while signed out; verify the required email and safety notice, then confirm the message appears only in the private `/admin/messages` inbox.
+6. Open `/admin/dashboard` while signed out; it should redirect to `/admin/login`.
+7. Try invalid credentials at `/admin/login`; sign-in must fail. A valid Auth user absent from `admin_users` must also be rejected.
+8. With the owner account, edit/delete a listing and its images, update shop status, and read/delete messages. Verify the public badge updates after its polling interval.
+9. Using the public key in a signed-out client, verify draft house reads, direct message table inserts, shop-status updates, Storage uploads, and deletes are denied. Public queries should only return published houses, and the status row should be readable but not writable.
 
 The website's public signup/login screens were removed. The admin interface is not linked from public navigation.

@@ -94,6 +94,25 @@ export async function getPublishedHouses(): Promise<House[]> {
 	return addSignedImageUrls(data, imageRows ?? []);
 }
 
+export async function getPublishedHousesByIds(ids: string[]): Promise<House[]> {
+	if (!ids.length) return [];
+	const client = getClient();
+	const { data, error } = await client
+		.from('houses')
+		.select('id,name,description,price,price_currency,category,available,status,created_at,updated_at')
+		.eq('status', 'published')
+		.in('id', ids);
+	if (error) throw error;
+	if (!data?.length) return [];
+	const { data: imageRows, error: imageError } = await client
+		.from('house_images')
+		.select('id,house_id,storage_path,alt_text,display_order,created_at')
+		.in('house_id', data.map((house) => house.id))
+		.order('display_order');
+	if (imageError) throw imageError;
+	return addSignedImageUrls(data, imageRows ?? []);
+}
+
 export async function getPublishedHouse(id: string): Promise<House | null> {
 	const client = getClient();
 	const { data, error } = await client

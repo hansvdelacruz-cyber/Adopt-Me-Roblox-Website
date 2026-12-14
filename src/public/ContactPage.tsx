@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import SiteLayout from '../components/SiteLayout';
 import { submitPublicForm } from '../data/submissions';
 
@@ -9,9 +9,9 @@ export default function ContactPage() {
 	const [robloxUsername, setRobloxUsername] = useState('');
 	const [displayName, setDisplayName] = useState('');
 	const [email, setEmail] = useState('');
-	const [subject, setSubject] = useState(() => houseName ? `Purchase inquiry: ${houseName}` : '');
+	const [subject, setSubject] = useState(() => houseName ? `Trade inquiry: ${houseName}` : '');
 	const [message, setMessage] = useState(() => houseName
-		? `Hi, I am interested in requesting ${houseName}. Please let me know if it is available.`
+		? `Hi, I am interested in requesting an in-game trade for ${houseName}. Please let me know if it is available.`
 		: '');
 	const [honeypot, setHoneypot] = useState('');
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -66,8 +66,8 @@ export default function ContactPage() {
 							</label>
 						</div>
 						<label className="block space-y-2 text-sm font-bold" htmlFor="email">
-							Email address <span className="font-normal text-[#76677C]">(optional)</span>
-							<input id="email" type="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
+							Email address
+							<input id="email" type="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
 						</label>
 						<label className="block space-y-2 text-sm font-bold" htmlFor="subject">
 							Subject
@@ -77,6 +77,9 @@ export default function ContactPage() {
 							Message
 							<textarea id="message" required minLength={10} maxLength={3000} rows={6} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Write your message here…" className="w-full resize-y rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
 						</label>
+						<p className="rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900">
+							Safety notice: Trade requests are inquiries, not purchases or reservations. No real-money deals or cross-trading. Complete any exchange through the official in-game trading feature; never send items separately or share account details. Read our <Link to="/trading-safety" className="font-bold underline">trading safety guidelines</Link>.
+						</p>
 						{errorMessage && <p role="alert" className="text-sm text-red-700">{errorMessage}</p>}
 						{successMessage && <p role="status" className="text-sm text-green-700">{successMessage}</p>}
 						<button type="submit" disabled={isSubmitting} className="rounded-xl bg-[#A784C6] px-5 py-3 text-sm font-bold text-white hover:bg-[#8F6BAF] disabled:opacity-60">

@@ -24,6 +24,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 		try {
 			const { error } = await supabase.auth.signOut();
 			if (error) throw error;
+			window.sessionStorage.removeItem('flaur_bee_admin_add_house_draft');
 			navigate('/admin/login', { replace: true });
 		} catch (error) {
 			setErrorMessage(error instanceof Error ? error.message : 'Unable to sign out.');

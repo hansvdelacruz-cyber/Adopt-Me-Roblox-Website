@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HouseCard from '../components/HouseCard';
+import FloatingHouses from '../components/FloatingHouses';
 import SiteLayout from '../components/SiteLayout';
 import { getPublishedHouses, type House } from '../data/houses';
 
@@ -29,8 +30,9 @@ export default function HomePage() {
 	return (
 		<SiteLayout>
 			<main className="mx-auto max-w-7xl px-5 pb-12 pt-8 sm:px-8 sm:pt-12">
-				<section className="grid items-center gap-8 rounded-[28px] bg-[#EEE3F5] p-7 sm:p-12 lg:grid-cols-2">
-					<div className="space-y-5">
+				<section className="relative isolate grid items-center gap-8 overflow-hidden rounded-[32px] border border-white/80 bg-gradient-to-br from-[#F2E8FA] via-[#EEE3F5] to-[#F8DCE9] p-7 shadow-[0_24px_70px_-46px_rgba(114,86,147,0.7)] sm:p-12 lg:grid-cols-2">
+					<FloatingHouses />
+					<div className="relative z-10 space-y-5">
 						<p className="inline-flex rounded-full bg-white/70 px-3 py-2 text-[11px] font-bold tracking-widest text-[#725693]">
 							✦ A LITTLE WORLD OF HOME
 						</p>
@@ -38,15 +40,15 @@ export default function HomePage() {
 						<p className="max-w-xl text-base leading-7 text-[#76677C]">
 							Cottages, treehouses, and the details their builders are proud of. Browse the collection without needing an account.
 						</p>
-						<Link to="/houses" className="inline-flex rounded-[14px] bg-[#A784C6] px-5 py-3 text-sm font-bold text-white hover:bg-[#8F6BAF]">
+						<Link to="/houses" className="inline-flex rounded-[14px] bg-[#A784C6] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(114,86,147,0.8)] transition hover:-translate-y-0.5 hover:bg-[#8F6BAF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#725693]">
 							Explore houses →
 						</Link>
 					</div>
-					<div className="overflow-hidden rounded-2xl">
+					<div className="relative z-10 overflow-hidden rounded-[26px] border-4 border-white/70 shadow-xl">
 						<img
 							src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/795Jds3RmY/ohufy4jr_expires_30_days.png"
 							alt="A whimsical house from the Flaur Bee Houses collection"
-							className="h-64 w-full object-cover sm:h-80"
+							className="h-64 w-full object-cover transition duration-700 hover:scale-[1.03] sm:h-80"
 						/>
 					</div>
 				</section>
