@@ -1,0 +1,32 @@
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+import AdminLayout from './AdminLayout';
+
+export default function RequireAdmin() {
+	const { user, isLoading, isAdmin, isAdminLoading, authError } = useAuth();
+	const location = useLocation();
+
+	if (isLoading || isAdminLoading) {
+		return (
+			<div className="flex min-h-screen items-center justify-center bg-[#FFF9FC] text-[#725693]">
+				<p role="status">Verifying administrator access…</p>
+			</div>
+		);
+	}
+	if (!user) {
+		return <Navigate to="/admin/login" replace state={{ from: location }} />;
+	}
+	if (authError) {
+		return (
+			<div className="mx-auto mt-20 max-w-lg rounded-2xl bg-white p-8 text-[#382940] shadow">
+				<h1 className="text-xl font-bold">Admin access could not be verified</h1>
+				<p role="alert" className="mt-3 text-sm text-red-700">{authError}</p>
+			</div>
+		);
+	}
+	if (!isAdmin) {
+		return <Navigate to="/admin/login" replace state={{ unauthorized: true }} />;
+	}
+
+	return <AdminLayout><Outlet /></AdminLayout>;
+}
