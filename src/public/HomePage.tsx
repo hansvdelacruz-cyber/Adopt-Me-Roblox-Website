@@ -76,19 +76,19 @@ export default function HomePage() {
 				</section>
 
 				<section aria-labelledby="promo-deals-title" className="mt-10 rounded-3xl border border-[#EAD8E9] bg-[#F8DCE9] p-6 sm:p-8">
-					<p className="text-xs font-bold tracking-widest text-[#725693]">A LITTLE EXTRA ✿</p>
+					<p className="text-xs font-bold tracking-widest text-[#725693]">✿ BEST PART OF BUYING HOUSE FROM ME ✿</p>
 					<h2 id="promo-deals-title" className="mt-2 text-2xl font-bold">Promo deals</h2>
 					<div className="mt-5 grid gap-4 sm:grid-cols-2">
 						<div className="rounded-2xl bg-white p-5">
-							<h3 className="font-bold">Buy 2, get 1 random house</h3>
+							<h3 className="font-bold">Buy 2 Get 1 Random House</h3>
 							<p className="mt-2 text-sm leading-6 text-[#76677C]">
-								Trade for any 2 eligible houses with no emoji in the name and get 1 random house free.
+								Every House Has Names, Those Without Emoji On It Are Considered buy 2 House Take 1 Free Random House.
 							</p>
 						</div>
 						<div className="rounded-2xl bg-white p-5">
-							<h3 className="font-bold">Two-emoji name bonus</h3>
+							<h3 className="font-bold">Two Emoji in House Name Bonus</h3>
 							<p className="mt-2 text-sm leading-6 text-[#76677C]">
-								Trade for a house whose name has exactly 2 emoji and get 1 random house free.
+								Trade For a House Whose Name Has Exactly 2 Emoji and Get 1 Random House Free.
 							</p>
 						</div>
 					</div>

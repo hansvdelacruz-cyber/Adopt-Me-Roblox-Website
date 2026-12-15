@@ -47,7 +47,7 @@ export default () => {
 							Browse the builds
 						</span>
 						<span className="text-[#76677C] text-[15px]" >
-							Pick a style or theme and find something you want to make next.
+							Pick a style or theme and find something you want to take next.
 						</span>
 					</div>
 					<div className="flex items-center bg-white p-[19px] mb-[52px] ml-20 gap-3.5 rounded-[18px] border border-solid border-[#EAD8E9]">

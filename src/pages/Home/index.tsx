@@ -14,7 +14,7 @@ export default function Home() {
 								Flaur Bee Houses
 							</span>
 							<span className="text-[#76677C] text-[9px] font-bold mr-9" >
-								A LITTLE WORLD OF HOME
+								A LITTLE WORLD OF PRETTY HOMES FOR YOU
 							</span>
 						</div>
 					</div>
@@ -48,10 +48,10 @@ export default function Home() {
 								</span>
 							</button>
 							<span className="text-[#382940] text-5xl font-bold" >
-								Homes with stories.
+								Browse Your Dream Home.
 							</span>
 							<span className="text-[#76677C] text-base" >
-								Cottages, treehouses, and the details their builders are proud of.
+								Christmas, Halloween, Gothic, Cute Cores, Sanrios, Pony and etc. All kinds of houses are here for you to explore.
 							</span>
 							<Link to="/ExploreHouses" className="flex flex-col items-start bg-[#A784C6] text-left py-[13px] px-5 rounded-[14px] border-0">
 								<span className="text-white text-sm font-bold" >
@@ -73,7 +73,7 @@ export default function Home() {
 								Featured houses
 							</span>
 							<span className="text-[#76677C] text-[15px]" >
-								A few special builds from our little corner of Adopt Me.
+								This website has a lot of beautiful houses for you to explore.
 							</span>
 						</div>
 						<div className="flex items-center self-stretch gap-5">
