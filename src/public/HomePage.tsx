@@ -75,6 +75,28 @@ export default function HomePage() {
 					)}
 				</section>
 
+				<section aria-labelledby="promo-deals-title" className="mt-10 rounded-3xl border border-[#EAD8E9] bg-[#F8DCE9] p-6 sm:p-8">
+					<p className="text-xs font-bold tracking-widest text-[#725693]">A LITTLE EXTRA ✿</p>
+					<h2 id="promo-deals-title" className="mt-2 text-2xl font-bold">Promo deals</h2>
+					<div className="mt-5 grid gap-4 sm:grid-cols-2">
+						<div className="rounded-2xl bg-white p-5">
+							<h3 className="font-bold">Buy 2, get 1 random house</h3>
+							<p className="mt-2 text-sm leading-6 text-[#76677C]">
+								Trade for any 2 eligible houses with no emoji in the name and get 1 random house free.
+							</p>
+						</div>
+						<div className="rounded-2xl bg-white p-5">
+							<h3 className="font-bold">Two-emoji name bonus</h3>
+							<p className="mt-2 text-sm leading-6 text-[#76677C]">
+								Trade for a house whose name has exactly 2 emoji and get 1 random house free.
+							</p>
+						</div>
+					</div>
+					<p className="mt-4 text-xs leading-5 text-[#76677C]">
+						Promos apply to Ride or Fly Potion trades only. The bonus house stays random and is confirmed during the in-game trade; no real-world money or cross-trading.
+					</p>
+				</section>
+
 				<AdBanner />
 
 				<section className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#F8DCE9] p-7 sm:p-10">

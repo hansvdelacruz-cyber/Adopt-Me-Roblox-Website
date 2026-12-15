@@ -5,10 +5,10 @@ import { supabase } from '../auth/supabase';
 type AdminLayoutProps = { children: ReactNode };
 
 const navigation = [
-	{ to: '/admin/dashboard', label: 'Overview', end: true },
-	{ to: '/admin/houses', label: 'Houses' },
-	{ to: '/admin/houses/add', label: 'Add a house' },
-	{ to: '/admin/messages', label: 'Messages' },
+	{ to: '/flaur-vault-8392/dashboard', label: 'Overview', end: true },
+	{ to: '/flaur-vault-8392/houses', label: 'Houses' },
+	{ to: '/flaur-vault-8392/houses/add', label: 'Add a house' },
+	{ to: '/flaur-vault-8392/messages', label: 'Messages' },
 ];
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
@@ -25,7 +25,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 			const { error } = await supabase.auth.signOut();
 			if (error) throw error;
 			window.sessionStorage.removeItem('flaur_bee_admin_add_house_draft');
-			navigate('/admin/login', { replace: true });
+			navigate('/flaur-vault-8392/login', { replace: true });
 		} catch (error) {
 			setErrorMessage(error instanceof Error ? error.message : 'Unable to sign out.');
 		}
@@ -34,7 +34,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 	return (
 		<div className="min-h-screen bg-[#FFFAFD] text-[#382940] md:flex">
 			<aside className="bg-[#F1E5F2] px-5 py-5 md:min-h-screen md:w-64 md:shrink-0 md:px-6">
-				<Link to="/admin/dashboard" className="text-lg font-bold">✿ Flaur Bee Houses</Link>
+				<Link to="/flaur-vault-8392/dashboard" className="text-lg font-bold">✿ Flaur Bee Houses</Link>
 				<p className="mt-2 text-[10px] font-bold tracking-widest text-[#725693]">PRIVATE CREATOR STUDIO</p>
 				<nav aria-label="Admin navigation" className="mt-8 flex gap-2 overflow-x-auto md:flex-col">
 					{navigation.map(({ to, label, end }) => (

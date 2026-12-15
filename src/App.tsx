@@ -24,24 +24,19 @@ function AppRoutes() {
 			<Route path="/trading-safety" element={<TradingSafetyPage />} />
 			<Route path="/About" element={<AboutPage />} />
 
-			<Route path="/admin/login" element={<AdminLoginPage />} />
-			<Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+			<Route path="/admin" element={<Navigate to="/" replace />} />
+			<Route path="/admin/login" element={<Navigate to="/" replace />} />
+			<Route path="/admin/*" element={<Navigate to="/" replace />} />
+			<Route path="/flaur-vault-8392" element={<Navigate to="/flaur-vault-8392/dashboard" replace />} />
+			<Route path="/flaur-vault-8392/login" element={<AdminLoginPage />} />
 			<Route element={<RequireAdmin />}>
-				<Route path="/admin/dashboard" element={<DashboardPage />} />
-				<Route path="/admin/houses" element={<HousesPage />} />
-				<Route path="/admin/houses/add" element={<HouseEditorPage />} />
-				<Route path="/admin/houses/:id/edit" element={<HouseEditorPage />} />
-				<Route path="/admin/messages" element={<MessagesPage />} />
-
-				<Route path="/DashboardOverview" element={<Navigate to="/admin/dashboard" replace />} />
-				<Route path="/ManageHouses" element={<Navigate to="/admin/houses" replace />} />
-				<Route path="/AddNewHouse" element={<Navigate to="/admin/houses/add" replace />} />
-				<Route path="/PrivateInbox" element={<Navigate to="/admin/messages" replace />} />
-				<Route path="/Settings" element={<Navigate to="/admin/dashboard" replace />} />
+				<Route path="/flaur-vault-8392/dashboard" element={<DashboardPage />} />
+				<Route path="/flaur-vault-8392/houses" element={<HousesPage />} />
+				<Route path="/flaur-vault-8392/houses/add" element={<HouseEditorPage />} />
+				<Route path="/flaur-vault-8392/houses/:id/edit" element={<HouseEditorPage />} />
+				<Route path="/flaur-vault-8392/messages" element={<MessagesPage />} />
 			</Route>
 
-			<Route path="/AdminLogin" element={<Navigate to="/admin/login" replace />} />
-			<Route path="/Login" element={<Navigate to="/admin/login" replace />} />
 			<Route path="/Home" element={<Navigate to="/" replace />} />
 			<Route path="/HomeMobile" element={<Navigate to="/" replace />} />
 			<Route path="/ExploreHouses" element={<Navigate to="/houses" replace />} />

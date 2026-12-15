@@ -72,7 +72,7 @@ export default function HousesPage() {
 					<p className="text-xs font-bold tracking-widest text-[#725693]">YOUR COLLECTION</p>
 					<h1 className="mt-2 text-3xl font-bold">Manage houses</h1>
 				</div>
-				<Link to="/admin/houses/add" className="rounded-xl bg-[#A784C6] px-5 py-3 text-sm font-bold text-white hover:bg-[#8F6BAF]">＋ Add a house</Link>
+				<Link to="/flaur-vault-8392/houses/add" className="rounded-xl bg-[#A784C6] px-5 py-3 text-sm font-bold text-white hover:bg-[#8F6BAF]">＋ Add a house</Link>
 			</header>
 			<label className="mt-6 block max-w-lg space-y-2 text-sm font-bold" htmlFor="admin-house-search">
 				Search listings
@@ -95,7 +95,7 @@ export default function HousesPage() {
 							<p className="mt-2 text-xs font-bold text-[#725693]">{house.status === 'published' ? 'Published' : 'Draft'} · {house.available ? 'Available' : 'Unavailable'}</p>
 						</div>
 						<div className="flex flex-wrap gap-2">
-							<Link to={`/admin/houses/${house.id}/edit`} className="rounded-lg border border-[#EAD8E9] px-3 py-2 text-sm font-bold text-[#725693]">Edit</Link>
+							<Link to={`/flaur-vault-8392/houses/${house.id}/edit`} className="rounded-lg border border-[#EAD8E9] px-3 py-2 text-sm font-bold text-[#725693]">Edit</Link>
 							<button type="button" disabled={busyId === house.id} onClick={() => void toggleAvailability(house)} className="rounded-lg border border-[#EAD8E9] px-3 py-2 text-sm font-bold text-[#725693] disabled:opacity-50">
 								{house.available ? 'Mark unavailable' : 'Mark available'}
 							</button>

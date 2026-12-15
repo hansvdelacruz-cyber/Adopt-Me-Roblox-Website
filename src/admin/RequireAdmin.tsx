@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import AdminLayout from './AdminLayout';
+import useNoIndexRobots from './useNoIndexRobots';
 
 export type AdminOutletContext = {
 	addHouseFiles: File[];
@@ -9,6 +10,7 @@ export type AdminOutletContext = {
 };
 
 export default function RequireAdmin() {
+	useNoIndexRobots();
 	const { user, isLoading, isAdmin, isAdminLoading, authError } = useAuth();
 	const location = useLocation();
 	const [addHouseFiles, setAddHouseFiles] = useState<File[]>([]);
@@ -25,7 +27,7 @@ export default function RequireAdmin() {
 		);
 	}
 	if (!user) {
-		return <Navigate to="/admin/login" replace state={{ from: location }} />;
+		return <Navigate to="/flaur-vault-8392/login" replace state={{ from: location }} />;
 	}
 	if (authError) {
 		return (
@@ -36,7 +38,7 @@ export default function RequireAdmin() {
 		);
 	}
 	if (!isAdmin) {
-		return <Navigate to="/admin/login" replace state={{ unauthorized: true }} />;
+		return <Navigate to="/flaur-vault-8392/login" replace state={{ unauthorized: true }} />;
 	}
 
 	return (

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { getPublishedHousesByIds } from '../data/houses';
 import { submitPublicForm } from '../data/submissions';
+import { getPromoFreeHouseCount } from '../data/promotions';
 import { useCart } from '../cart/CartContext';
 
 export default function CartDrawer() {
@@ -30,6 +31,7 @@ export default function CartDrawer() {
 	const submitLock = useRef(false);
 	const cartIds = cartItems.map((item) => item.id).join(',');
 	const hasUnavailableHouse = cartItems.some((item) => !item.available);
+	const promoFreeHouseCount = getPromoFreeHouseCount(cartItems);
 
 	useEffect(() => {
 		if (!isCartOpen || !cartIds) return;
@@ -73,12 +75,15 @@ export default function CartDrawer() {
 		setSuccessMessage(null);
 		setIsSubmitting(true);
 		try {
+			const promoNote = promoFreeHouseCount > 0
+				? `Promo deal: ${promoFreeHouseCount} random free house${promoFreeHouseCount === 1 ? '' : 's'} earned; confirm during in-game trade.`
+				: '';
 			const result = await submitPublicForm({
 				type: 'trade_request',
 				payload: {
 					roblox_username: robloxUsername.trim(),
 					email: email.trim(),
-					notes: notes.trim(),
+					notes: [notes.trim(), promoNote].filter(Boolean).join('\n'),
 					items: cartItems.map(({ id, quantity }) => ({ house_id: id, quantity })),
 				},
 			}, honeypot);
@@ -204,6 +209,16 @@ export default function CartDrawer() {
 								>
 									Clear cart
 								</button>
+							</div>
+
+							<div className={`mt-4 rounded-xl p-4 ${promoFreeHouseCount > 0 ? 'bg-emerald-50 text-emerald-900' : 'bg-[#F9F1F8] text-[#76677C]'}`}>
+								<p className="text-sm font-bold">Promo deals</p>
+								<p className="mt-1 text-sm leading-5">
+									{promoFreeHouseCount > 0
+										? `You qualify for ${promoFreeHouseCount} random free house${promoFreeHouseCount === 1 ? '' : 's'}! The bonus house will be revealed during the in-game trade.`
+										: 'Add 2 eligible non-emoji houses, or a house with exactly 2 emoji in its name, to qualify for a random free house.'}
+								</p>
+								<p className="mt-2 text-xs leading-5">Ride or Fly Potion trades only. Eligibility is confirmed with your trade request.</p>
 							</div>
 
 							<form onSubmit={handleSubmit} className="mt-5 space-y-4 rounded-2xl border border-[#EAD8E9] bg-white p-5">

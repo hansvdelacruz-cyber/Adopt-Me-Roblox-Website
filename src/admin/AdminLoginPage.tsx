@@ -3,8 +3,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout, authButtonClass, authInputClass } from '../auth/AuthLayout';
 import { useAuth } from '../auth/AuthContext';
 import { supabase, supabaseConfigured } from '../auth/supabase';
+import useNoIndexRobots from './useNoIndexRobots';
 
 export default function AdminLoginPage() {
+	useNoIndexRobots();
 	const navigate = useNavigate();
 	const location = useLocation();
 	const { user, isAdmin, isAdminLoading } = useAuth();
@@ -16,7 +18,7 @@ export default function AdminLoginPage() {
 
 	useEffect(() => {
 		if (user && !isAdminLoading && isAdmin) {
-			navigate('/admin/dashboard', { replace: true });
+			navigate('/flaur-vault-8392/dashboard', { replace: true });
 		}
 	}, [isAdmin, isAdminLoading, navigate, user]);
 
@@ -43,7 +45,7 @@ export default function AdminLoginPage() {
 				if (signOutError) throw signOutError;
 				throw new Error('This account is not authorized for the private admin area.');
 			}
-			navigate('/admin/dashboard', { replace: true });
+			navigate('/flaur-vault-8392/dashboard', { replace: true });
 		} catch (error) {
 			setErrorMessage(error instanceof Error ? error.message : 'Unable to sign in.');
 		} finally {

@@ -169,7 +169,7 @@ export default function HouseEditorPage() {
 				window.sessionStorage.removeItem(addHouseDraftStorageKey);
 				setAddHouseFiles([]);
 			}
-			navigate('/admin/houses', { replace: true });
+			navigate('/flaur-vault-8392/houses', { replace: true });
 		} catch (error) {
 			setErrorMessage(error instanceof Error ? error.message : 'Unable to save this listing.');
 		} finally {
@@ -182,7 +182,7 @@ export default function HouseEditorPage() {
 
 	return (
 		<div className="mx-auto max-w-4xl">
-			<Link to="/admin/houses" className="text-sm font-bold text-[#725693] hover:underline">← Back to houses</Link>
+			<Link to="/flaur-vault-8392/houses" className="text-sm font-bold text-[#725693] hover:underline">← Back to houses</Link>
 			<header className="mt-4">
 				<p className="text-xs font-bold tracking-widest text-[#725693]">YOUR COLLECTION</p>
 				<h1 className="mt-2 text-3xl font-bold">{id ? 'Edit house' : 'Add a new house'}</h1>
