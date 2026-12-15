@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { CartProvider } from './cart/CartContext';
 import RequireAdmin from './admin/RequireAdmin';
+import { adminBasePath, adminPath } from './admin/adminPaths';
 import AdminLoginPage from './admin/AdminLoginPage';
 import DashboardPage from './admin/DashboardPage';
 import HouseEditorPage from './admin/HouseEditorPage';
@@ -27,15 +28,19 @@ function AppRoutes() {
 			<Route path="/admin" element={<Navigate to="/" replace />} />
 			<Route path="/admin/login" element={<Navigate to="/" replace />} />
 			<Route path="/admin/*" element={<Navigate to="/" replace />} />
-			<Route path="/flaur-vault-8392" element={<Navigate to="/flaur-vault-8392/dashboard" replace />} />
-			<Route path="/flaur-vault-8392/login" element={<AdminLoginPage />} />
-			<Route element={<RequireAdmin />}>
-				<Route path="/flaur-vault-8392/dashboard" element={<DashboardPage />} />
-				<Route path="/flaur-vault-8392/houses" element={<HousesPage />} />
-				<Route path="/flaur-vault-8392/houses/add" element={<HouseEditorPage />} />
-				<Route path="/flaur-vault-8392/houses/:id/edit" element={<HouseEditorPage />} />
-				<Route path="/flaur-vault-8392/messages" element={<MessagesPage />} />
-			</Route>
+			{adminBasePath && (
+				<>
+					<Route path={adminBasePath} element={<Navigate to={adminPath('/dashboard')} replace />} />
+					<Route path={adminPath('/login')} element={<AdminLoginPage />} />
+					<Route element={<RequireAdmin />}>
+						<Route path={adminPath('/dashboard')} element={<DashboardPage />} />
+						<Route path={adminPath('/houses')} element={<HousesPage />} />
+						<Route path={adminPath('/houses/add')} element={<HouseEditorPage />} />
+						<Route path={adminPath('/houses/:id/edit')} element={<HouseEditorPage />} />
+						<Route path={adminPath('/messages')} element={<MessagesPage />} />
+					</Route>
+				</>
+			)}
 
 			<Route path="/Home" element={<Navigate to="/" replace />} />
 			<Route path="/HomeMobile" element={<Navigate to="/" replace />} />

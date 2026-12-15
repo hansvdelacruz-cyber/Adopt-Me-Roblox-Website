@@ -1,19 +1,19 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { supabase } from '../auth/supabase';
+import { adminPath } from './adminPaths';
 
 type AdminLayoutProps = { children: ReactNode };
-
-const navigation = [
-	{ to: '/flaur-vault-8392/dashboard', label: 'Overview', end: true },
-	{ to: '/flaur-vault-8392/houses', label: 'Houses' },
-	{ to: '/flaur-vault-8392/houses/add', label: 'Add a house' },
-	{ to: '/flaur-vault-8392/messages', label: 'Messages' },
-];
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
 	const navigate = useNavigate();
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);
+	const navigation = [
+		{ to: adminPath('/dashboard'), label: 'Overview', end: true },
+		{ to: adminPath('/houses'), label: 'Houses' },
+		{ to: adminPath('/houses/add'), label: 'Add a house' },
+		{ to: adminPath('/messages'), label: 'Messages' },
+	];
 
 	async function handleSignOut() {
 		setErrorMessage(null);
@@ -25,7 +25,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 			const { error } = await supabase.auth.signOut();
 			if (error) throw error;
 			window.sessionStorage.removeItem('flaur_bee_admin_add_house_draft');
-			navigate('/flaur-vault-8392/login', { replace: true });
+			navigate(adminPath('/login'), { replace: true });
 		} catch (error) {
 			setErrorMessage(error instanceof Error ? error.message : 'Unable to sign out.');
 		}
@@ -34,7 +34,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 	return (
 		<div className="min-h-screen bg-[#FFFAFD] text-[#382940] md:flex">
 			<aside className="bg-[#F1E5F2] px-5 py-5 md:min-h-screen md:w-64 md:shrink-0 md:px-6">
-				<Link to="/flaur-vault-8392/dashboard" className="text-lg font-bold">✿ Flaur Bee Houses</Link>
+				<Link to={adminPath('/dashboard')} className="text-lg font-bold">✿ Flaur Bee Houses</Link>
 				<p className="mt-2 text-[10px] font-bold tracking-widest text-[#725693]">PRIVATE CREATOR STUDIO</p>
 				<nav aria-label="Admin navigation" className="mt-8 flex gap-2 overflow-x-auto md:flex-col">
 					{navigation.map(({ to, label, end }) => (

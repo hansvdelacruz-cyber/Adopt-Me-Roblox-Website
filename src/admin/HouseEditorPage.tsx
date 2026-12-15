@@ -3,6 +3,7 @@ import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom
 import { HOUSE_CATEGORIES, type House, type HouseImage } from '../data/houses';
 import { deleteHouseImage, getHouseForAdmin, saveHouse, type HouseInput } from '../data/admin';
 import type { AdminOutletContext } from './RequireAdmin';
+import { adminPath } from './adminPaths';
 
 const imageLimit = 8;
 const imageSizeLimit = 10 * 1024 * 1024;
@@ -169,7 +170,7 @@ export default function HouseEditorPage() {
 				window.sessionStorage.removeItem(addHouseDraftStorageKey);
 				setAddHouseFiles([]);
 			}
-			navigate('/flaur-vault-8392/houses', { replace: true });
+			navigate(adminPath('/houses'), { replace: true });
 		} catch (error) {
 			setErrorMessage(error instanceof Error ? error.message : 'Unable to save this listing.');
 		} finally {
@@ -182,7 +183,7 @@ export default function HouseEditorPage() {
 
 	return (
 		<div className="mx-auto max-w-4xl">
-			<Link to="/flaur-vault-8392/houses" className="text-sm font-bold text-[#725693] hover:underline">← Back to houses</Link>
+			<Link to={adminPath('/houses')} className="text-sm font-bold text-[#725693] hover:underline">← Back to houses</Link>
 			<header className="mt-4">
 				<p className="text-xs font-bold tracking-widest text-[#725693]">YOUR COLLECTION</p>
 				<h1 className="mt-2 text-3xl font-bold">{id ? 'Edit house' : 'Add a new house'}</h1>

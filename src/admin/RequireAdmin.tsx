@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import AdminLayout from './AdminLayout';
+import { adminPath } from './adminPaths';
 import useNoIndexRobots from './useNoIndexRobots';
 
 export type AdminOutletContext = {
@@ -27,7 +28,7 @@ export default function RequireAdmin() {
 		);
 	}
 	if (!user) {
-		return <Navigate to="/flaur-vault-8392/login" replace state={{ from: location }} />;
+		return <Navigate to={adminPath('/login')} replace state={{ from: location }} />;
 	}
 	if (authError) {
 		return (
@@ -38,7 +39,7 @@ export default function RequireAdmin() {
 		);
 	}
 	if (!isAdmin) {
-		return <Navigate to="/flaur-vault-8392/login" replace state={{ unauthorized: true }} />;
+		return <Navigate to={adminPath('/login')} replace state={{ unauthorized: true }} />;
 	}
 
 	return (
