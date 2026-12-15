@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HouseCard from '../components/HouseCard';
+import AdBanner from '../components/AdBanner';
 import FloatingHouses from '../components/FloatingHouses';
 import SiteLayout from '../components/SiteLayout';
 import { getPublishedHouses, type House } from '../data/houses';
@@ -73,6 +74,8 @@ export default function HomePage() {
 						</div>
 					)}
 				</section>
+
+				<AdBanner />
 
 				<section className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#F8DCE9] p-7 sm:p-10">
 					<div>

@@ -20,13 +20,20 @@ export default function ContactPage() {
 
 	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
+		if (honeypot.trim()) return;
 		setErrorMessage(null);
 		setSuccessMessage(null);
 		setIsSubmitting(true);
 		try {
 			const result = await submitPublicForm({
 				type: 'message',
-				payload: { roblox_username: robloxUsername, display_name: displayName, email, subject, message },
+				payload: {
+					roblox_username: robloxUsername.trim(),
+					display_name: displayName.trim(),
+					email: email.trim(),
+					subject: subject.trim(),
+					message: message.trim(),
+				},
 			}, honeypot);
 			setSuccessMessage(result.message);
 			setRobloxUsername('');
@@ -50,10 +57,28 @@ export default function ContactPage() {
 					<p className="mt-3 text-sm leading-6 text-[#76677C]">
 						Have a question about a house or simply want to say hello? Send a private note to the site owner.
 					</p>
+					<section aria-labelledby="trading-steps-title" className="mt-7 rounded-3xl border border-[#EAD8E9] bg-[#F8DCE9] p-6 sm:p-7">
+						<p className="text-xs font-bold tracking-widest text-[#725693]">A SAFE, SIMPLE PROCESS</p>
+						<h2 id="trading-steps-title" className="mt-2 text-xl font-bold">How trading works</h2>
+						<ol className="mt-5 grid gap-4 sm:grid-cols-3">
+							<li className="rounded-2xl bg-white p-4">
+								<span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEE3F5] text-sm font-bold text-[#725693]">1</span>
+								<p className="mt-3 text-sm leading-6 text-[#76677C]">Select your house(s) and submit your Roblox username. You can include your Discord username in the contact message.</p>
+							</li>
+							<li className="rounded-2xl bg-white p-4">
+								<span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEE3F5] text-sm font-bold text-[#725693]">2</span>
+								<p className="mt-3 text-sm leading-6 text-[#76677C]">Join my Adopt Me server to inspect the house live in-game.</p>
+							</li>
+							<li className="rounded-2xl bg-white p-4">
+								<span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEE3F5] text-sm font-bold text-[#725693]">3</span>
+								<p className="mt-3 text-sm leading-6 text-[#76677C]">Complete the trade 1-by-1 using Ride or Fly Potions.</p>
+							</li>
+						</ol>
+					</section>
 					<form onSubmit={handleSubmit} className="mt-7 space-y-5 rounded-3xl border border-[#EAD8E9] bg-white p-6 sm:p-8">
 						<div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
 							<label htmlFor="contact-website">Leave this blank</label>
-							<input id="contact-website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
+							<input id="contact-website" name="website_url" maxLength={100} tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
 						</div>
 						<div className="grid gap-4 sm:grid-cols-2">
 							<label className="space-y-2 text-sm font-bold" htmlFor="roblox-username">
@@ -62,7 +87,7 @@ export default function ContactPage() {
 							</label>
 							<label className="space-y-2 text-sm font-bold" htmlFor="display-name">
 								Display name
-								<input id="display-name" required maxLength={60} value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="What should we call you?" className="w-full rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
+								<input id="display-name" required maxLength={50} value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="What should we call you?" className="w-full rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
 							</label>
 						</div>
 						<label className="block space-y-2 text-sm font-bold" htmlFor="email">
@@ -75,7 +100,7 @@ export default function ContactPage() {
 						</label>
 						<label className="block space-y-2 text-sm font-bold" htmlFor="message">
 							Message
-							<textarea id="message" required minLength={10} maxLength={3000} rows={6} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Write your message here…" className="w-full resize-y rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
+							<textarea id="message" required minLength={10} maxLength={500} rows={6} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Write your message here…" className="w-full resize-y rounded-xl bg-[#F9F1F8] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#A784C6]/40" />
 						</label>
 						<p className="rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900">
 							Safety notice: Trade requests are inquiries, not purchases or reservations. No real-money deals or cross-trading. Complete any exchange through the official in-game trading feature; never send items separately or share account details. Read our <Link to="/trading-safety" className="font-bold underline">trading safety guidelines</Link>.

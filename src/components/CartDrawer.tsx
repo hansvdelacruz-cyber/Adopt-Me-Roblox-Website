@@ -66,6 +66,7 @@ export default function CartDrawer() {
 
 	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
+		if (honeypot.trim()) return;
 		if (submitLock.current || cartItems.length === 0 || hasUnavailableHouse || isRefreshing || !safetyAcknowledged) return;
 		submitLock.current = true;
 		setErrorMessage(null);
@@ -75,9 +76,9 @@ export default function CartDrawer() {
 			const result = await submitPublicForm({
 				type: 'trade_request',
 				payload: {
-					roblox_username: robloxUsername,
-					email,
-					notes,
+					roblox_username: robloxUsername.trim(),
+					email: email.trim(),
+					notes: notes.trim(),
 					items: cartItems.map(({ id, quantity }) => ({ house_id: id, quantity })),
 				},
 			}, honeypot);
@@ -214,6 +215,8 @@ export default function CartDrawer() {
 									<label htmlFor="cart-website">Leave this blank</label>
 									<input
 										id="cart-website"
+										name="website_url"
+										maxLength={100}
 										tabIndex={-1}
 										autoComplete="off"
 										value={honeypot}
@@ -251,7 +254,7 @@ export default function CartDrawer() {
 									Extra trade notes <span className="font-normal text-[#76677C]">(optional)</span>
 									<textarea
 										id="cart-trade-notes"
-										maxLength={1000}
+										maxLength={500}
 										rows={3}
 										value={notes}
 										onChange={(event) => setNotes(event.target.value)}

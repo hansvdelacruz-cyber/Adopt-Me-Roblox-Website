@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
+import RulesModal from './RulesModal';
 
 type SiteLayoutProps = {
 	children: ReactNode;
@@ -11,6 +12,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
 		<div className="min-h-screen bg-[#FFF9FC] text-[#382940]">
 			<SiteHeader />
 			{children}
+			<RulesModal />
 			<footer className="mt-16 bg-[#F2E5F2] px-5 py-8 text-sm text-[#76677C] sm:px-8">
 				<div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
 					<div>
